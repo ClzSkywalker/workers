@@ -1,10 +1,12 @@
 {
-  "name": "cors",
+  "name": "webdav-relay",
   "version": "0.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "prod": "wrangler deploy",
-    "dev": "wrangler dev"
+    "test": "node --test",
+    "dev": "wrangler pages dev",
+    "deploy": "wrangler pages deploy --branch main"
   },
   "devDependencies": {
     "wrangler": "^4.87.0"

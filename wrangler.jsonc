@@ -1,47 +1,25 @@
 /**
- * For more details on how to configure Wrangler, refer to:
- * https://developers.cloudflare.com/workers/wrangler/configuration/
+ * Pages project configuration
+ * Docs: https://developers.cloudflare.com/pages/functions/wrangler-configuration/
  */
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "cors",
-	"main": "cors.js",
+	// Name of the Pages project: the relay lives at https://<name>.pages.dev
+	"name": "webdav-relay",
+	// Output directory of the Pages project, holding nothing but _worker.js
+	"pages_build_output_dir": "./public",
 	"compatibility_date": "2026-05-03",
-	"observability": {
-		"enabled": true
-	},
-	/**
-	 * Smart Placement
-	 * Docs: https://developers.cloudflare.com/workers/configuration/smart-placement/#smart-placement
-	 */
-	// "placement": { "mode": "smart" }
-	/**
-	 * Bindings
-	 * Bindings allow your Worker to interact with resources on the Cloudflare Developer Platform, including
-	 * databases, object storage, AI inference, real-time communication and more.
-	 * https://developers.cloudflare.com/workers/runtime-apis/bindings/
-	 */
 	/**
 	 * Environment Variables
-	 * https://developers.cloudflare.com/workers/wrangler/configuration/#environment-variables
+	 * Both variables below are optional. Left out, the relay is open: any page may reach any http(s)
+	 * server named in the path. RELAY_TOKEN is a secret and does not belong in this file:
+	 *   npx wrangler pages secret put RELAY_TOKEN --project-name <name>
+	 * https://developers.cloudflare.com/pages/functions/bindings/
 	 */
 	"vars": {
-		"logglyCustomerToken": "863edfb2-3d28-4451-9c9a-c2537a03b4a0"
-	},
-	/**
-	 * Note: Use secrets to store sensitive data.
-	 * https://developers.cloudflare.com/workers/configuration/secrets/
-	 */
-	/**
-	 * Static Assets
-	 * https://developers.cloudflare.com/workers/static-assets/binding/
-	 */
-	"assets": {
-		"directory": "./wwwroot"
+		// Limits the relay to one WebDAV entry and what lies below it
+		// "UPSTREAM_BASE": "https://futtsu.teracloud.jp/dav/"
+		// Limits the relay to the pages loaded from these origins
+		// "ALLOWED_ORIGINS": "https://<site>,http://192.168.0.10:4173"
 	}
-	/**
-	 * Service Bindings (communicate between multiple Workers)
-	 * https://developers.cloudflare.com/workers/wrangler/configuration/#service-bindings
-	 */
-	// "services": [{ "binding": "MY_SERVICE", "service": "my-service" }]
 }
